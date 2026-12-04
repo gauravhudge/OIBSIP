@@ -1,0 +1,217 @@
+/* ---------- 1. Colour variables (theme) ---------- */
+:root {
+  --bg: #eef1f6;
+  --panel: #ffffff;
+  --display-bg: #f3f5f9;
+  --text: #1c2230;
+  --text-muted: #7b8498;
+  --key-bg: #f0f2f7;
+  --key-hover: #e2e6ef;
+  --util-bg: #dfe4ee;
+  --op-bg: #dce8ff;
+  --op-text: #2b5cd6;
+  --accent: #3b6cf5;
+  --accent-hover: #2c58d6;
+  --shadow: 0 10px 30px rgba(30, 40, 70, 0.12);
+}
+
+/* Dark theme: script.js will set data-theme="dark" on <html> */
+:root[data-theme="dark"] {
+  --bg: #12151c;
+  --panel: #1c212c;
+  --display-bg: #141821;
+  --text: #eef1f8;
+  --text-muted: #8a93a8;
+  --key-bg: #262c3a;
+  --key-hover: #313849;
+  --util-bg: #343c4f;
+  --op-bg: #26355e;
+  --op-text: #8fb0ff;
+  --accent: #4d7bff;
+  --accent-hover: #6a91ff;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- 2. Reset and base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* ---------- 3. Page layout ---------- */
+.app {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 720px;
+  justify-content: center;
+}
+
+.calculator,
+.history {
+  background: var(--panel);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  transition: background 0.3s;
+}
+
+.calculator {
+  width: 100%;
+  max-width: 360px;
+}
+
+/* ---------- 4. Top bar ---------- */
+.topbar,
+.history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+h1 { font-size: 1.1rem; font-weight: 600; }
+h2 { font-size: 1rem; font-weight: 600; }
+
+.icon-btn {
+  border: none;
+  background: var(--key-bg);
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.icon-btn:hover { background: var(--key-hover); }
+
+/* ---------- 5. Display ---------- */
+.display {
+  background: var(--display-bg);
+  border-radius: 14px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.expression {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  min-height: 1.3rem;
+  word-break: break-all;
+  text-align: right;
+}
+
+.result {
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.2;
+  word-break: break-all;
+  text-align: right;
+}
+
+/* Used by script.js when we show "Error" */
+.result.error { color: #e5484d; font-size: 1.8rem; }
+
+/* ---------- 6. Buttons: CSS Grid (required by the task) ---------- */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.6rem;
+}
+
+.key {
+  border: none;
+  border-radius: 14px;
+  padding: 1rem 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--key-bg);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.08s;
+}
+.key:hover  { background: var(--key-hover); }
+.key:active { transform: scale(0.95); }
+
+.key-util   { background: var(--util-bg); }
+.key-op     { background: var(--op-bg); color: var(--op-text); font-size: 1.35rem; }
+
+/* "=" is tall: spans 2 rows. "0" is wide: spans 2 columns */
+.key-equals {
+  grid-row: span 2;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.6rem;
+}
+.key-equals:hover { background: var(--accent-hover); }
+.key-zero { grid-column: span 2; }
+
+/* Keyboard focus outline (accessibility) */
+.key:focus-visible,
+.icon-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- 7. History panel ---------- */
+.history {
+  width: 100%;
+  max-width: 300px;
+  min-height: 200px;
+}
+
+.history-list {
+  list-style: none;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.history-list li {
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  margin-bottom: 0.4rem;
+  background: var(--display-bg);
+  cursor: pointer;
+  text-align: right;
+}
+.history-list li:hover { background: var(--key-hover); }
+
+.history-list .h-exp { display: block; font-size: 0.8rem; color: var(--text-muted); }
+.history-list .h-res { display: block; font-size: 1.1rem; font-weight: 600; }
+
+.history-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem 0;
+  cursor: default;
+}
+
+/* ---------- 8. Responsive: phones ---------- */
+@media (max-width: 700px) {
+  .app { flex-direction: column; align-items: center; }
+  .history { max-width: 360px; }
+  .result { font-size: 2rem; }
+}
