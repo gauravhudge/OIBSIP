@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculator | Gaurav Hudge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="app">
+
+    <!-- Calculator -->
+    <section class="calculator">
+
+      <header class="topbar">
+        <h1>Calculator</h1>
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">🌙</button>
+      </header>
+
+      <!-- Screen: top line = expression, bottom line = result -->
+      <div class="display">
+        <div id="expression" class="expression"></div>
+        <div id="result" class="result">0</div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="keys">
+        <button class="key key-util" data-action="clear">C</button>
+        <button class="key key-util" data-action="backspace">⌫</button>
+        <button class="key key-op" data-operator="/">÷</button>
+        <button class="key key-op" data-operator="*">×</button>
+
+        <button class="key" data-number="7">7</button>
+        <button class="key" data-number="8">8</button>
+        <button class="key" data-number="9">9</button>
+        <button class="key key-op" data-operator="-">−</button>
+
+        <button class="key" data-number="4">4</button>
+        <button class="key" data-number="5">5</button>
+        <button class="key" data-number="6">6</button>
+        <button class="key key-op" data-operator="+">+</button>
+
+        <button class="key" data-number="1">1</button>
+        <button class="key" data-number="2">2</button>
+        <button class="key" data-number="3">3</button>
+        <button class="key key-equals" data-action="equals">=</button>
+
+        <button class="key key-zero" data-number="0">0</button>
+        <button class="key" data-action="decimal">.</button>
+      </div>
+
+    </section>
+
+    <!-- History panel -->
+    <aside class="history">
+      <div class="history-head">
+        <h2>History</h2>
+        <button id="clear-history" class="icon-btn" aria-label="Clear history">🗑️</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
